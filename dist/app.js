@@ -1,0 +1,1 @@
+document.querySelectorAll('[data-filter]').forEach(btn=>{btn.addEventListener('click',()=>{const val=btn.dataset.filter;document.querySelectorAll('[data-filter]').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('[data-role]').forEach(row=>{row.style.display=(val==='all'||row.dataset.role.includes(val))?'':'none'})})});
