@@ -1,0 +1,16 @@
+{
+  // Shipsite deploy config for teamfightmanager2.org.
+  // D1 event database for shipsite_events. database_id is the all-zero
+  // placeholder: the deploy agent resolves it to the real database named
+  // teamfightmanager2-events in the owner's account (creating it if missing).
+  // Never omit or alter this binding to get a deploy through.
+  "name": "teamfightmanager2",
+  "compatibility_date": "2025-01-01",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "teamfightmanager2-events",
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ]
+}
