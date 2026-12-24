@@ -1,1 +1,20 @@
-print("Static site is generated in dist/")
+from pathlib import Path
+
+OUT = Path(__file__).resolve().parents[1] / "dist" / "mods" / "index.html"
+
+OLD = """<section class="section"><h1>Teamfight Manager 2 Mods</h1><p class="lead">Workshop and mods hub for installation steps, best-mod tracking and troubleshooting.</p><div class="panel"><h2>Mod install checklist</h2><ol><li>Confirm the mod supports your current Teamfight Manager 2 patch.</li><li>Subscribe or install from the official workshop/source.</li><li>Restart the game and verify the mod list.</li><li>If mods are not showing up, check load order, cache and version mismatch.</li></ol></div></section>"""
+
+NEW = """<section class="section"><h1>Teamfight Manager 2 Mods</h1><p class="note">Sketch a modded lineup in the in-site <a href="/draft-tool/">Draft Tool</a> before you enable a workshop mod.</p><div class="panel"><h2>What Teamfight Manager 2 mods are</h2><p>A Teamfight Manager 2 mod is community workshop content that can change cosmetics, interface details or gameplay rules. Teamfight Manager 2 mods are unofficial and can stop working after a patch. This page does not list mods: names, download counts and attributes are pending in-game verification.</p><h2>How to install a workshop mod</h2><p>Install from the official workshop, then check that the item still matches your game version. See the <a href="/workshop/">workshop guide</a> for finding content and the <a href="/patch-notes/">patch notes</a> tracker for the current build.</p><ol><li>Open the workshop listing from the game or from the workshop guide.</li><li>Subscribe only to an item whose page says it supports your current patch.</li><li>Restart Teamfight Manager 2 and confirm the mod appears in the in-game mod list.</li><li>Enable one mod at a time so you can see what changed.</li></ol><h2>Mods not showing up</h2><ul><li>Restart the game after you subscribe. A session that is already open often will not load a new workshop item.</li><li>Confirm the subscription is still active and that the download finished.</li><li>Compare the stated patch with the current build on <a href="/patch-notes/">patch notes</a>. A mismatch is a common reason a mod never appears.</li><li>Disable other mods and try again. Whether two mods conflict is pending in-game verification, so test one at a time.</li><li>If the item still does not appear, verify the game files in your launcher, then reopen the <a href="/workshop/">workshop guide</a>.</li></ul><h2>Safe mod checklist</h2><ul><li>Use the official workshop, not a random file link.</li><li>Read the item page for patch support. Any compatibility claim you have not checked is pending in-game verification.</li><li>Note what you enabled so you can turn it off.</li><li>Do not share account credentials with a mod page or a third-party installer.</li><li>Turn mods off before you report a base-game bug.</li></ul><h2>Best places to start</h2><p>Start with sources you can check yourself. No mod ranking, download count or attribute is listed here.</p><ul><li><a href="/workshop/">Workshop guide</a>: find, install and troubleshoot community content.</li><li><a href="/patch-notes/">Patch notes</a>: confirm the current game version before you enable a mod.</li><li>In-game workshop browser: the live listing. Specific mod names and stats stay pending in-game verification until you confirm them in-game.</li></ul><h2>Try a modded lineup in the draft tool</h2><p>The <a href="/draft-tool/">Draft Tool</a> does not load workshop files. Use it to sketch bans, flex picks and a lineup, then enable the mod in-game and compare what you see. Any modded stat you have not confirmed is pending in-game verification.</p></div></section>"""
+
+
+def main() -> None:
+    html = OUT.read_text(encoding="utf-8")
+    if OLD in html:
+        OUT.write_text(html.replace(OLD, NEW, 1), encoding="utf-8")
+    elif "What Teamfight Manager 2 mods are" not in html:
+        raise SystemExit("mods page generator: expected /mods section not found")
+    print("Static site is generated in dist/")
+
+
+if __name__ == "__main__":
+    main()
